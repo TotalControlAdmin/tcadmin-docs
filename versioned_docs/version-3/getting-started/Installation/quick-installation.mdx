@@ -35,19 +35,6 @@ With sudo:
 sudo bash -c 'apt update && apt install -y curl && bash <(curl -fsSL https://v3.tcafiles.com/ubuntu-quick-install.sh)'
 ```
 
-| Switch | What it does |
-|---|---|
-| `--no-docker` | Skips the Docker installation |
-| `--channel <name>` | Installs from the named update channel (the default is Beta) |
-| `--version <version>` | Installs a specific version |
-| `--flash-token <token>` | Sets up a remote server from a deployment token instead of a master |
-
-Add a switch after the closing parenthesis:
-
-```bash
-bash <(curl -fsSL https://v3.tcafiles.com/ubuntu-quick-install.sh) --no-docker
-```
-
 ## Windows
 
 Supported: 64-bit Windows Server **2019, 2022 and 2025**, and Windows **10 (1809 or later) and 11**.
@@ -62,14 +49,23 @@ The script checks that:
 & ([scriptblock]::Create((irm "https://v3.tcafiles.com/windows-quick-install.ps1")))
 ```
 
-| Parameter | What it does |
-|---|---|
-| `-Channel <name>` | Installs from the named update channel (the default is Beta) |
-| `-Version <version>` | Installs a specific version |
-| `-FlashToken <token>` | Sets up a remote server from a deployment token instead of a master |
+## Script parameters
+
+Add parameters at the end of the install command.
+
+| Ubuntu | Windows | What it does |
+|---|---|---|
+| `--no-docker` | — | Skips the Docker installation (Ubuntu only) |
+| `--channel <name>` | `-Channel <name>` | Installs from the named update channel (the default is Beta) |
+| `--version <version>` | `-Version <version>` | Installs a specific version |
+| `--flash-token <token>` | `-FlashToken <token>` | Sets up a remote server from a deployment token instead of a master |
+
+```bash
+bash <(curl -fsSL https://v3.tcafiles.com/ubuntu-quick-install.sh) --no-docker
+```
 
 ```powershell
-& ([scriptblock]::Create((irm "https://v3.tcafiles.com/windows-quick-install.ps1"))) -Channel Stable
+& ([scriptblock]::Create((irm "https://v3.tcafiles.com/windows-quick-install.ps1"))) -Channel Beta
 ```
 
 ## Adding a Remote Server
