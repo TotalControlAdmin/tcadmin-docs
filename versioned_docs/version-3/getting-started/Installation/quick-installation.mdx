@@ -59,6 +59,8 @@ Add parameters at the end of the install command.
 | `--channel <name>` | `-Channel <name>` | Installs from the named update channel (the default is Beta) |
 | `--version <version>` | `-Version <version>` | Installs a specific version |
 | `--flash-token <token>` | `-FlashToken <token>` | Sets up a remote server from a deployment token instead of a master |
+| `--restore-from <folder or .tar.gz>` | `-RestoreFrom <folder or .zip>` | Rebuilds a master from a backup of its TCAdmin folder instead of installing a new one. Cannot be combined with the channel, version or token parameters. See [Backup and Restore](../../backup-and-restore.mdx) |
+| `--restore-database <file.sql>` | `-RestoreDatabase <file.sql>` | With the restore parameter, loads this database dump instead of the newest one in the backup |
 
 ```bash
 bash <(curl -fsSL https://v3.tcafiles.com/ubuntu-quick-install.sh) --no-docker
