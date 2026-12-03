@@ -1,0 +1,53 @@
+---
+sidebar_label: 3.25.46.24336
+date: 2026-12-02
+authors: [tcadmin]
+description: Free monthly AI assistant credits and a choice about improving the assistant, sub-user account permissions, backup exclude paths and snapshot backups of running Windows services, restore options in the quick install scripts, more events for service scripts, and more.
+---
+
+import ReleaseDate from '@site/src/components/ReleaseDate';
+
+# Version 3.25.46.24336
+
+<ReleaseDate />
+
+<video
+  controls
+  preload="none"
+  poster="https://v3.tcafiles.com/AutomaticUpdates/Beta/3.25.46.24336/3.25.46.24336.jpg"
+  style={{ width: '100%', maxWidth: '960px', display: 'block', margin: '0 auto 1.5rem', borderRadius: '8px' }}
+>
+  <source src="https://v3.tcafiles.com/AutomaticUpdates/Beta/3.25.46.24336/3.25.46.24336.mp4" type="video/mp4" />
+  Your browser does not support the video tag. [Download the video](https://v3.tcafiles.com/AutomaticUpdates/Beta/3.25.46.24336/3.25.46.24336.mp4).
+</video>
+
+### New Features
+
+- **Free monthly AI assistant credits** — A license now receives free promotional credits for the AI assistant each month. When they arrive, administrators get a message in the panel inbox with the amount and the date the unused credits expire. Promotional credits are used before purchased ones. See [AI Assistant](../using-tcadmin/ai-assistant.mdx).
+- **Choose whether chats help improve the assistant** — The **Help improve the assistant** switch under the AI Assistant settings now also tells TCAdmin whether your panel's new conversations may be used to improve the assistant. Turn it off and they are not. It also still controls the thumbs up and down buttons on replies.
+- **Sub-user account permissions** — The sub-user permission editor has a new **Account Permissions** section. The owner chooses whether a sub-user can **View Profile**, **Update Profile**, **Change Password** and use the **AI Assistant**. New and existing sub-users get the first three. The AI Assistant is off until the owner turns it on, because it spends the panel's credits. A sub-user without the permission no longer sees the change password and notification options.
+- **Shared daily AI limit for sub-users** — A customer and their sub-users now share one daily credit limit for the AI assistant. Before, each sub-user had its own limit, so a customer could spend more by creating sub-users. See [AI Assistant](../using-tcadmin/ai-assistant.mdx).
+- **Backup exclude paths** — A blueprint's backup settings now have an **Excluded Paths** list next to the included paths. Files that match are left out of the backup, for example `**/*.log`. A folder name leaves out everything inside it. Blueprint exports carry the list too. See [Backup and Restore](../backup-and-restore.mdx).
+- **Backups of running Windows services** — On Windows, a backup of a running service with **Stop service before backup** off now reads from a volume snapshot. Files the game holds open, such as a live database, are backed up, and every file is from the same moment. If a snapshot cannot be made, the backup reads the live files as before. Linux services are unchanged.
+- **Restore options in the quick install scripts** — The Ubuntu script takes `--restore-from` and the Windows script takes `-RestoreFrom`. They rebuild a master from a backup folder or archive, and the database dump defaults to the newest one in the backup. Use `--restore-database` or `-RestoreDatabase` to name another dump. After a restore, click **Restart All Monitors** so remote servers pick up the new database password. See [Quick Installation](../getting-started/Installation/quick-installation.mdx#script-parameters) and [Backup and Restore](../backup-and-restore.mdx).
+- **More events for service scripts** — Scripts that an owner writes for a service can now run on **AfterServiceStarted**. Game services also get **BeforeSteamUpdate**, **AfterSteamUpdate**, **ServiceExitedUnexpectedly** and **AfterServiceQueryFailed**. The visual editor lists the values each event provides, such as the exit code and reason after an unexpected exit. See [Script Events](../customizations/scripts/script-events.mdx).
+- **Service owner column** — The services list shows each service's owner for administrators and sub-admins. The name links to the user when you may view users.
+- **Custom links for sub-users** — A sub-user sees the same custom links as its owner. The links permissions page now says that a link with no role checked is visible to administrators only.
+- **Service activity category filter** — The **Category** filter on a service's Activity page accepts several categories, so you can hide noisy ones such as FTP. The choice is remembered in your browser and also applies to the Recent Activity box. File, FTP and script actions now have their own categories.
+- **V2 import improvements** — Importing a V2 game now maps V2's sub admin and user access to the matching V3 roles, including their features and file system permissions. Importing a V2 service marks the blueprint mods it had installed.
+- **FTP services list for sub-admins** — A sub-admin sees the services their role reaches in FTP once **FTP** is ticked for the role on the game's Feature Permissions page. No extra permission is needed.
+- **Linux config, data and logs folders secured** — The monitor and web panel now make the `config`, `data` and `logs` folders readable by root only each time they start. Before, a default install could leave them open to other local accounts until the first game service was created.
+- **`tca backup` improvements** — `tca backup` no longer needs `--output` and saves to the default backups folder when it is left out. The new `--keep <number>` option deletes older database backups from that folder and leaves the newest ones, so a nightly backup no longer fills the disk. It only removes `tca backup` files, and it cannot be combined with `--output`. On Linux the dump file is readable by its owner only, because it holds password hashes and encrypted secrets. A `tca` command started with arguments, such as a scheduled `tca backup`, now always runs. Before, it could exit without doing anything when a CLI update was waiting. See [Backup and Restore](../backup-and-restore.mdx).
+
+### Bug Fixes
+
+- **Steam updates as the service user** — Starting a Steam update, SteamCMD or DepotDownloader as the service's user could fail with an access denied error, mostly on Linux hosts with restrictive folder permissions. The monitor now prepares the folders first.
+- **Slow game starts on Windows** — A game that took a long time to open its window, such as a DayZ server with a low CPU limit, could fail to start with "Server timeout (30000.00ms) elapsed without receiving a message from the server". The start now waits for the game.
+- **Start errors on virtual servers** — A service on a virtual server that failed to start showed only "A task was canceled". It now shows the real reason, with the last lines of the virtual server's log.
+- **CPU affinity on Windows** — An affinity that named CPUs the host does not have stopped a virtual server and its services from starting. The missing CPUs are now ignored.
+- **Custom certificate selection** — The button to choose a custom certificate file on the Web Certificate page did not open the file picker.
+- **Visual editor line offset** — Connection lines in the visual script editor were drawn offset from their nodes on computers with animations turned off.
+- **RAR extraction progress** — Two RAR archives extracted at the same time could show wrong progress figures.
+- **Mods and updates for sub-users** — Sub-users could not see their owner's blueprint mods or game updates.
+- **Game editor crash** — The game editor crashed when a custom layout template used `{% component "body" %}`.
+- **Backup info file error** — A backup that matched no files, or whose info file was missing, caused errors on the next incremental backup and when trimming old backups.
