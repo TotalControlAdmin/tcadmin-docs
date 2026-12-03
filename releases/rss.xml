@@ -5,9 +5,16 @@
     <link>https://docs.tcadmin.com/3/releases</link>
     <description>Latest TCAdmin v3 release notes</description>
     <language>en</language>
-    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://docs.tcadmin.com/releases/rss.xml" rel="self" type="application/rss+xml"/>
     <copyright>Copyright © 2026 TCADMIN.COM</copyright>
+    <item>
+      <title>3.25.46.24336</title>
+      <link>https://docs.tcadmin.com/3/releases/3.25.46.24336</link>
+      <guid isPermaLink="true">https://docs.tcadmin.com/3/releases/3.25.46.24336</guid>
+      <description>Free monthly AI assistant credits and a choice about improving the assistant, sub-user account permissions, backup exclude paths and snapshot backups of running Windows services, restore options in the quick install scripts, more events for service scripts, and more.</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>3.24.35.23196</title>
       <link>https://docs.tcadmin.com/3/releases/3.24.35.23196</link>
