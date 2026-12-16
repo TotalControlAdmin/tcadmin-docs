@@ -112,7 +112,8 @@ A remote server has no panel address, login or license step. It shows as online 
 ## Good to Know
 
 - On a master, MariaDB accepts connections from other servers, and the master's IP is saved as the database host and the Redis server under **Settings > Global Server Configuration**. That is what remote servers use to reach both.
-- If remote servers reach the master through another address, such as a public IP in front of a private one, enter that address for both there.
+- If remote servers reach the master through another address, such as a public IP in front of a private one, enter that address as the database host and the Redis server under **Settings > Global Server Configuration**.
+- The database passwords, including the `tcadmin3` account remote servers use, are not printed on screen. Read them from the summary file: on Ubuntu run `sudo cat /root/tcadmin-quick-install.txt`, on Windows open `C:\ProgramData\TCAdminQuickInstall\summary.txt` as an Administrator. On Ubuntu the MariaDB root account has no password: sign in on the server with `sudo mariadb`.
 - On a remote server, the database only accepts local connections.
 - If a run fails, fix the problem and run the same command again. It continues from the failed step.
 - For a remote server, run the command again **with the deployment token**. The script does not store it.
