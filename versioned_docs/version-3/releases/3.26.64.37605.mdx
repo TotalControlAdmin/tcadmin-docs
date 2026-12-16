@@ -1,0 +1,57 @@
+---
+sidebar_label: 3.26.64.37605
+date: 2026-12-15
+authors: [tcadmin]
+description: A restart-needed notice for running services, Update all in the plugin repository, database variables and automatic databases for blueprints, warnings and checks for blueprint variables, a user files path for virtual servers, a theme option to serve fonts and icons from the panel, and AI assistant improvements.
+---
+
+import ReleaseDate from '@site/src/components/ReleaseDate';
+
+# Version 3.26.64.37605
+
+<ReleaseDate />
+
+<video
+  controls
+  preload="none"
+  poster="https://v3.tcafiles.com/AutomaticUpdates/Beta/3.26.64.37605/3.26.64.37605.jpg"
+  style={{ width: '100%', maxWidth: '960px', display: 'block', margin: '0 auto 1.5rem', borderRadius: '8px' }}
+>
+  <source src="https://v3.tcafiles.com/AutomaticUpdates/Beta/3.26.64.37605/3.26.64.37605.mp4" type="video/mp4" />
+  Your browser does not support the video tag. [Download the video](https://v3.tcafiles.com/AutomaticUpdates/Beta/3.26.64.37605/3.26.64.37605.mp4).
+</video>
+
+### New Features
+
+- **Restart-needed notice** — A running service now shows a notice when a saved change, such as a new setting or an edited config file, will not take effect until it is restarted. The Restart button also carries a mark. Each blueprint has a **Restart needed notice** option: **Banner**, **Snackbar** or **Disabled**. Existing blueprints use the banner.
+- **User files path for virtual servers** — A virtual server has an optional **User files path**. New services created on it, or moved or copied onto it, are placed under that path, for example on a second drive. Leave it empty to use the server's own path. Existing services are not moved.
+- **Update all in the plugin repository** — Each tab of the plugin browse page has an **Update all** button. It lists every installed item that has a newer version, lets you untick the ones you want to skip, and updates the rest in one task. Items it cannot update are listed with the reason. See [Plugin Repository](../getting-started/initial-configuration/plugin-repository.mdx).
+- **Database variables on blueprints** — Every service now has the variables `${DatabaseHost}`, `${DatabasePort}`, `${DatabaseName}`, `${DatabaseUser}` and `${DatabasePassword}`, filled from the service's first database. They are empty while the service has no database. A new blueprint option, **Create a database when the service is created**, uses the server's MySQL Manager to make one before the config files are written. If it cannot be created, the service is not created either.
+- **V2 database variables on import** — Importing a V2 game now turns V2's MySQL plugin variables into the matching database variables.
+- **Warning for undeclared variables** — After you save a blueprint, the editor warns about any `${Name}` that is used but not declared as a variable, since creating a service from it would fail. It also warns when the database variables are used while **Create a database when the service is created** is off. The save itself still goes through, so you can write the command line first and add the variables afterwards.
+- **Safer blueprint variables** — A variable that a config file, command line or port still uses can no longer be deleted, and the message says it is still in use. Two variables with the same name in one list are refused. A blueprint variable can still reuse the name of a global one to override it.
+- **Serve fonts and icons from the panel** — A theme's Advanced settings have an **Enable CDN** switch. Turn it off and the panel serves Font Awesome, the Roboto font and animate.css itself instead of loading them from public CDNs. This helps in countries where those sites are blocked. It applies on the next page load. See [Themes](../customizations/themes.mdx).
+- **AI prompt travels with the blueprint** — A blueprint's **Custom AI prompt** is now part of the blueprint export and import, and of plugin repository shares. An import from a file without a prompt keeps the prompt the panel already has.
+- **AI assistant improvements** — If you have an editor page open and the assistant changes that same item, the page reloads to show the change, so a later Save no longer overwrites it. A confirmation card that times out now says it expired instead of denied. While the assistant prepares a long change, such as writing a large file, the chat shows what it is working on and for how long instead of a bare spinner. That work is no longer cut off and restarted on another model. Answers on long lists are better, and chat logs are clearer. The assistant is also more accurate when it reads and edits panel settings. See [AI Assistant](../using-tcadmin/ai-assistant.mdx).
+- **Signing in as another user updates other tabs** — When someone signs in as a different user in a browser that already has a panel session open, the open tabs of the first user now notice the change. This covers signing in again from another tab and "log in as client" links from a billing system.
+- **Security hardening** — Several access checks were tightened. A user is now refused when running a script they may not run, and an administrator can no longer change their own user type.
+
+### Bug Fixes
+
+- **Monitor crash on Windows** — The monitor could crash on Windows when starting, stopping or updating game servers. This is fixed.
+- **TCA3Game user** — "Username or password for TCA3Game is not valid" no longer appears. The TCA3Game user is created, or its password is reset, as needed.
+- **Steam updates in the activity log** — Steam updates did not show up in the service's activity log.
+- **Failed Workshop downloads** — A Workshop download that failed was reported as downloaded. DepotDownloader also now gives more detail when it cannot start as the service user.
+- **Live log on Linux** — Reading the live log of a running Linux server could fail with "being used by another process".
+- **Shutdown during updates** — Updating TCAdmin could time out while the monitor stopped. The stop is now bounded so the update continues.
+- **Windows shutdown time** — The monitor looked for the wrong Windows service name, so the shutdown wait time you set never applied and Windows kept its 3 minute default.
+- **CPU usage while restarting** — A service showed the wrong CPU usage while it restarted.
+- **Folder rules with a trailing slash** — A file system permission rule written with a slash at the end of a folder, such as `Discord_bot\`, did nothing. It now applies.
+- **Custom ports in batch scripts** — Custom ports were not available as variables in batch scripts.
+- **Custom link roles** — Roles were ignored when a custom link was created or updated through the API, and creating one with its blueprint in the request failed.
+- **Script permissions for sub-users** — Deleting a script left a sub-user's permission to run it behind, and saving an empty list of scripts removed nothing.
+- **Script parameters** — Script parameters were shown to a user without permission to run the script.
+- **Command line parameters** — A command line parameter you selected could stay disabled.
+- **File editor** — The file editor failed to open with an unclear error when the file could not be read because access was denied. It now shows the reason.
+- **Icon picker** — The icon picker showed the SVG code instead of the name of a built-in icon.
+- **AI assistant errors** — The assistant now reports clearly when it cannot reach the panel, and no longer fails with a 403 when running a script the user may run.
