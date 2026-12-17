@@ -1,0 +1,17 @@
+---
+sidebar_label: 3.27 TBD
+date: 2026-12-17
+authors: [tcadmin]
+description: RCON commands from the screen capture console, and the panel's light and dark mode no longer flipping with the system.
+---
+
+import ReleaseDate from '@site/src/components/ReleaseDate';
+
+# Version 3.27 TBD
+
+<ReleaseDate />
+
+### Bug Fixes
+
+- **RCON with screen capture** — A game that uses RCON for its console and screen capture for its output had no way to send RCON commands from the console. The screen capture console now has a command box: commands are sent over RCON, and if the blueprint prints RCON responses, the reply opens in a dialog.
+- **Light and dark mode** — A panel set to **Light** or **Dark**, or a theme with only one palette, switched along with the operating system when the system theme changed, until the page was reloaded. It now keeps your choice. Choosing **Light** or **Dark** while the system already matches also takes the panel off automatic mode.
