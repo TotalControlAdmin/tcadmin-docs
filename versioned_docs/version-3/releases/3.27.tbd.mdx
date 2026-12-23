@@ -2,7 +2,7 @@
 sidebar_label: 3.27 TBD
 date: 2026-12-17
 authors: [tcadmin]
-description: RCON commands from the screen capture console, a full-size screen capture console, and the panel's light and dark mode no longer flipping with the system.
+description: RCON commands from the screen capture console, a full-size screen capture console, and fixes for large FTP and SFTP backups, FTP disconnects, login error messages and light and dark mode.
 ---
 
 import ReleaseDate from '@site/src/components/ReleaseDate';
@@ -17,5 +17,9 @@ import ReleaseDate from '@site/src/components/ReleaseDate';
 - **Screen capture console size** — The game window now uses the full width of the console. A large or maximized window makes the console taller and the page scrolls, instead of the window shrinking to fit. The window stays in the top-left corner, and the RCON command box stays visible at the bottom of the console.
 - **Mouse and keyboard with RCON** — A game that uses RCON for its console can now turn on screen capture mouse and keyboard input, so you can click in the game window, for example to maximize it.
 - **Window buttons in screen capture** — Clicking the minimize, maximize or close button on the title bar of a captured window sometimes did nothing. It now works every time.
+- **Large backups to FTP and SFTP** — A large backup to FTP or SFTP storage could fail after the files were compressed, because the storage server had closed the idle connection in the meantime. TCAdmin now connects when it is ready to upload, and reconnects if the connection was dropped.
+- **Failed FTP backup transfers** — When the connection to FTP storage was lost during a transfer, the backup could be reported as complete without its files on the storage server. The backup or restore now fails with an error.
+- **FTP disconnects and large service moves** — The built-in FTP server could disconnect users who were still active or in the middle of a transfer. This also made moving a large service to another server over FTP time out. Only idle connections are now closed.
+- **Login error messages** — The login page showed no message when you were sent back to it after an expired single sign-on link, an expired two-factor sign-in, a suspended account or too many failed attempts. It now shows the reason.
 - **Theme updates** — The Total Control, MOLTEN and VIRIDIAN themes in the plugin repository now highlight the Restart button when a service needs a restart, and let the screen capture console grow with the game window. Update them from the plugin repository to get both.
 - **Light and dark mode** — A panel set to **Light** or **Dark**, or a theme with only one palette, switched along with the operating system when the system theme changed, until the page was reloaded. It now keeps your choice. Choosing **Light** or **Dark** while the system already matches also takes the panel off automatic mode.
