@@ -11,7 +11,7 @@
     <link href="https://docs.tcadmin.com/3/releases/3.27.tbd"/>
     <id>https://docs.tcadmin.com/3/releases/3.27.tbd</id>
     <updated>2026-12-17T00:00:00.000Z</updated>
-    <summary>RCON commands from the screen capture console, a full-size screen capture console, and the panel's light and dark mode no longer flipping with the system.</summary>
+    <summary>RCON commands from the screen capture console, a full-size screen capture console, and fixes for large FTP and SFTP backups, FTP disconnects, login error messages and light and dark mode.</summary>
   </entry>
   <entry>
     <title>3.26.64.37605</title>
