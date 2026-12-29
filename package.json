@@ -15,18 +15,18 @@
     "sync-games": "node scripts/sync-v3-games.mjs"
   },
   "dependencies": {
-    "@11ty/gray-matter": "^3.0.0",
+    "@11ty/gray-matter": "^3.1.1",
     "@docusaurus/core": "^3.10.2",
     "@docusaurus/faster": "^3.10.2",
     "@docusaurus/plugin-client-redirects": "^3.10.2",
     "@docusaurus/plugin-sitemap": "^3.10.2",
     "@docusaurus/preset-classic": "^3.10.2",
     "@mdx-js/react": "^3.1.1",
-    "@tailwindcss/postcss": "^4.3.3",
-    "algoliasearch-helper": "^3.30.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "algoliasearch-helper": "^3.31.0",
     "clsx": "^2.1.1",
     "docusaurus-theme-search-typesense": "^0.27.0",
-    "postcss": "^8.5.31",
+    "postcss": "^8.5.35",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -38,7 +38,7 @@
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
-    "js-yaml": "^5.5.0"
+    "js-yaml": "^5.6.2"
   },
   "browserslist": {
     "production": [
@@ -59,6 +59,12 @@
     "typesense-docsearch-react": {
       "react": "$react",
       "react-dom": "$react-dom"
-    }
+    },
+    "serialize-javascript": "^7.1.7",
+    "sockjs": {
+      "uuid": "^11.1.1"
+    },
+    "tinypool": "^2.2.0",
+    "websocket-driver": "^0.8.3"
   }
 }
